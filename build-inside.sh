@@ -35,6 +35,6 @@ emcc /build/glue.c -Iffmpeg ffmpeg/libavcodec/libavcodec.a ffmpeg/libavutil/liba
     -sMODULARIZE=1 -sEXPORT_ES6=1 -sEXPORT_NAME=createLeylaAudio \
     -sSINGLE_FILE=1 -sALLOW_MEMORY_GROWTH=1 -sFILESYSTEM=0 \
     -sENVIRONMENT=web,worker,node \
-    -sEXPORTED_FUNCTIONS=_malloc,_free,_leyla_audio_create,_leyla_audio_decode,_leyla_audio_output,_leyla_audio_stride,_leyla_audio_channels,_leyla_audio_sample_rate,_leyla_audio_channel,_leyla_audio_bits,_leyla_audio_flush,_leyla_audio_destroy \
+    -sEXPORTED_FUNCTIONS=_malloc,_free,_leyla_audio_create,_leyla_audio_decode,_leyla_audio_output,_leyla_audio_stride,_leyla_audio_channels,_leyla_audio_sample_rate,_leyla_audio_channel,_leyla_audio_bits,_leyla_audio_profile,_leyla_audio_flush,_leyla_audio_destroy \
     -sEXPORTED_RUNTIME_METHODS=HEAPU8,HEAPF32 \
     -o "/out/$OUT"

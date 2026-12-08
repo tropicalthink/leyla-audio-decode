@@ -12,15 +12,50 @@ const CHANNEL_NAMES = [
 ]
 const EXTRA_NAMES = { 29: 'DL', 30: 'DR', 31: 'WL', 32: 'WR', 33: 'SDL', 34: 'SDR', 35: 'LFE2', 36: 'TSL', 37: 'TSR', 38: 'BFC', 39: 'BFL', 40: 'BFR' }
 
+// FFmpeg's AV_PROFILE_* numbers for DTS: which layers the decoder used.
+const DTS_FORMATS = {
+  20: 'DTS',
+  30: 'DTS-ES',
+  40: 'DTS 96/24',
+  50: 'DTS-HD High Resolution Audio',
+  60: 'DTS-HD Master Audio',
+  61: 'DTS-HD Master Audio + DTS:X',
+  62: 'DTS-HD Master Audio + DTS:X IMAX Enhanced',
+  70: 'DTS Express',
+}
+const TRUEHD_ATMOS = 30
+
+function describe(codec, profile) {
+  if (codec === 'truehd') {
+    // Every TrueHD presentation is lossless; an Atmos stream's object
+    // substream is not decoded, its 7.1 presentation is.
+    return { format: profile === TRUEHD_ATMOS ? 'Dolby TrueHD + Atmos' : 'Dolby TrueHD', lossless: true }
+  }
+  return { format: DTS_FORMATS[profile] ?? 'DTS', lossless: profile >= 60 && profile <= 62 }
+}
+
 function channelName(id) {
   if (id < 0) return null
   return CHANNEL_NAMES[id] ?? EXTRA_NAMES[id] ?? null
 }
 
+// FFmpeg's log lines (a skipped frame, a concealed error). Dropped unless
+// setLogHandler asks for them.
+let logHandler = null
+
+/**
+ * Receive FFmpeg's log lines, for every decoder this module makes.
+ * @param {((line: string) => void) | null} handler null drops them again.
+ */
+export function setLogHandler(handler) {
+  logHandler = handler
+}
+
 let modulePromise = null
 function loadModule() {
   if (!modulePromise) {
-    modulePromise = createLeylaAudio().catch((error) => {
+    const forward = (line) => logHandler?.(line)
+    modulePromise = createLeylaAudio({ print: forward, printErr: forward }).catch((error) => {
       modulePromise = null
       throw error
     })
@@ -47,7 +82,7 @@ export async function createDecoder(codec, options = {}) {
      * and starts producing audio at the first major sync; after a seek,
      * free this decoder and create a new one.
      * @param {Uint8Array} data
-     * @returns {{ channels: Float32Array[], sampleRate: number, layout: (string|null)[], bits: number }}
+     * @returns {{ channels: Float32Array[], sampleRate: number, layout: (string|null)[], bits: number, format: string, lossless: boolean }}
      */
     decode(data) {
       if (!handle) throw new Error('decoder already freed')
@@ -62,7 +97,8 @@ export async function createDecoder(codec, options = {}) {
       if (samples < 0) throw new Error(`decode error ${samples}`)
       const sampleRate = m._leyla_audio_sample_rate(handle)
       const bits = m._leyla_audio_bits(handle)
-      if (samples === 0) return { channels: [], sampleRate, layout: [], bits }
+      const { format, lossless } = describe(codec, m._leyla_audio_profile(handle))
+      if (samples === 0) return { channels: [], sampleRate, layout: [], bits, format, lossless }
       const count = m._leyla_audio_channels(handle)
       const stride = m._leyla_audio_stride(handle)
       // Read the heap only after decoding: a memory growth replaces it.
@@ -74,7 +110,7 @@ export async function createDecoder(codec, options = {}) {
         channels.push(heap.slice(base + c * stride, base + c * stride + samples))
         layout.push(channelName(m._leyla_audio_channel(handle, c)))
       }
-      return { channels, sampleRate, layout, bits }
+      return { channels, sampleRate, layout, bits, format, lossless }
     },
     /** Release the decoder's memory. */
     free() {

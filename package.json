@@ -15,6 +15,9 @@
       "default": "./dist/leyla-audio-decode.js"
     }
   },
+  "browser": {
+    "module": false
+  },
   "files": [
     "index.js",
     "index.d.ts",
@@ -24,7 +27,7 @@
     "README.md"
   ],
   "scripts": {
-    "test": "node test/decode.test.mjs"
+    "test": "node --test test/decode.test.mjs"
   },
   "keywords": [
     "dts",

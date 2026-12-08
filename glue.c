@@ -147,6 +147,16 @@ int leyla_audio_channel(LeylaAudio *d, int index)
     return av_channel_layout_channel_from_index(&d->ctx->ch_layout, index);
 }
 
+/* The profile of the last frame decoded (FFmpeg's AV_PROFILE_*), which
+ * says which layers of the stream the decoder used. DTS: 20 core, 30 ES,
+ * 40 96/24, 50 DTS-HD High Resolution, 60 DTS-HD MA with its lossless
+ * layer decoded, 61 the same with DTS:X, 62 with IMAX Enhanced, 70 Express.
+ * A DTS-HD MA stream decoded with core_only, or whose lossless layer
+ * failed to decode, reports its core's profile. TrueHD: 30 when the stream
+ * carries Atmos (its 7.1 presentation is what is decoded), otherwise
+ * negative (no profile). */
+int leyla_audio_profile(LeylaAudio *d) { return d->ctx->profile; }
+
 /* Bits per raw sample the stream carries (16 or 24), for dither. */
 int leyla_audio_bits(LeylaAudio *d) { return d->ctx->bits_per_raw_sample; }
 

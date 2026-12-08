@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Play DTS and TrueHD in the browser · leyla-audio-decode</title>
+<meta name="description" content="Drop an MKV or MP4 with a DTS, DTS-HD MA or TrueHD track and hear it in this page. FFmpeg's decoders in WebAssembly; nothing is uploaded.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <h1>DTS and TrueHD, played in this page</h1>
+  <p>Drop a film with a DTS, DTS-HD Master Audio or Dolby TrueHD track. It is decoded here, by
+    <a href="https://github.com/tropicalthink/leyla-audio-decode">leyla-audio-decode</a>, and nothing is uploaded.</p>
+</header>
+
+<main>
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept=".mkv,.mka,.mk3d,.webm,.mp4,.m4v,.m4a,.mov">
+    <span class="drop-title">Choose a file or drop it here</span>
+    <span class="drop-hint">MKV or MP4 · DTS, DTS-HD MA, TrueHD</span>
+  </label>
+
+  <p class="samples" id="samples">No film at hand? Try a test film, a beep going round the speakers of a 5.1 layout:
+    <button type="button" data-sample="samples/dts-5.1.mkv">DTS in MKV</button>
+    <button type="button" data-sample="samples/truehd-5.1.mp4">TrueHD in MP4</button></p>
+
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <section class="player" id="player" hidden aria-label="Player">
+    <div class="screen" id="screen">
+      <video id="video" muted playsinline preload="auto"></video>
+      <p class="screen-note" id="screen-note" hidden></p>
+    </div>
+
+    <div class="transport">
+      <button type="button" class="play" id="play" aria-label="Play" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-play" d="M8 5.5v13l10.5-6.5z"/><path class="icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      </button>
+      <span class="time" id="time" aria-hidden="true">0:00</span>
+      <input type="range" id="seek" min="0" max="0" step="0.1" value="0" aria-label="Position" disabled>
+      <span class="time" id="duration" aria-hidden="true">0:00</span>
+    </div>
+
+    <label class="track-picker" id="track-picker" hidden>
+      <span>Track</span>
+      <select id="track"></select>
+    </label>
+
+    <dl class="facts" id="facts">
+      <div><dt>Format</dt><dd id="fact-format">–</dd></div>
+      <div><dt>Channels</dt><dd id="fact-channels">–</dd></div>
+      <div><dt>Lossless</dt><dd id="fact-lossless">–</dd></div>
+      <div><dt>To your speakers</dt><dd id="fact-output">–</dd></div>
+      <div><dt>Decoding cost</dt><dd id="fact-cost">–</dd></div>
+      <div><dt>Picture to sound</dt><dd id="fact-sync">–</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="colophon">
+  <p>FFmpeg's <code>dca</code> and <code>truehd</code> decoders compiled to WebAssembly, LGPL-2.1-or-later.
+    Files are read with <a href="https://mediabunny.dev">Mediabunny</a>. Sound is decoded in a Worker and played
+    through an AudioWorklet; the video plays muted beside it and follows the sound's clock.
+    Built for <a href="https://leyla.media">Leyla</a>.</p>
+</footer>
+</body>
+</html>

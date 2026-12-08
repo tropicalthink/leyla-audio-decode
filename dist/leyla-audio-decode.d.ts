@@ -14,6 +14,7 @@ export interface LeylaAudioModule {
   _leyla_audio_sample_rate(handle: number): number
   _leyla_audio_channel(handle: number, index: number): number
   _leyla_audio_bits(handle: number): number
+  _leyla_audio_profile(handle: number): number
   _leyla_audio_flush(handle: number): void
   _leyla_audio_destroy(handle: number): void
 }

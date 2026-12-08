@@ -1,0 +1,19 @@
+{
+  "name": "leyla-audio-decode-demo",
+  "private": true,
+  "type": "module",
+  "description": "Play DTS, DTS-HD MA and TrueHD tracks from MKV and MP4 files in the browser",
+  "scripts": {
+    "build": "node build.mjs",
+    "samples": "./make-samples.sh",
+    "start": "node build.mjs --serve",
+    "test": "node --test test/mix.test.mjs test/play.test.mjs"
+  },
+  "dependencies": {
+    "mediabunny": "^1.66.5"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "license": "LGPL-2.1-or-later"
+}
