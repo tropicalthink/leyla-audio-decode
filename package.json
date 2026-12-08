@@ -1,0 +1,48 @@
+{
+  "name": "leyla-audio-decode",
+  "version": "1.0.0",
+  "description": "DTS, DTS-HD MA and Dolby TrueHD decoding in the browser and Node: FFmpeg's decoders as one LGPL WebAssembly module",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./raw": {
+      "types": "./dist/leyla-audio-decode.d.ts",
+      "default": "./dist/leyla-audio-decode.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "dist/",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test/decode.test.mjs"
+  },
+  "keywords": [
+    "dts",
+    "dts-hd",
+    "truehd",
+    "dolby",
+    "mlp",
+    "audio",
+    "decoder",
+    "wasm",
+    "webassembly",
+    "ffmpeg",
+    "browser"
+  ],
+  "license": "LGPL-2.1-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tropicalthink/leyla-audio-decode.git"
+  },
+  "homepage": "https://github.com/tropicalthink/leyla-audio-decode#readme"
+}
