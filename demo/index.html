@@ -4,14 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0B0A0A">
+<link rel="icon" href="brand/leyla-ar-marigold.svg" type="image/svg+xml">
+<link rel="preload" href="brand/SchibstedGrotesk-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>Play DTS and TrueHD in the browser · leyla-audio-decode</title>
 <meta name="description" content="Drop an MKV or MP4 with a DTS, DTS-HD MA or TrueHD track and hear it in this page. FFmpeg's decoders in WebAssembly; nothing is uploaded.">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="main.js"></script>
 </head>
 <body>
+<header class="top">
+  <a class="mark" href="https://leyla.media" aria-label="Leyla">
+    <img class="mark-on-dark" src="brand/leyla-ar-marigold.svg" alt="" width="58" height="41">
+    <img class="mark-on-light" src="brand/leyla-ar-deep-madder.svg" alt="" width="58" height="41">
+  </a>
+  <span class="top-name">leyla-audio-decode</span>
+  <a class="top-link" href="https://github.com/tropicalthink/leyla-audio-decode">Source on GitHub</a>
+</header>
+
 <header class="masthead">
-  <h1>DTS and TrueHD, played in this page</h1>
+  <h1>DTS and TrueHD, <em>played in this page</em></h1>
   <p>Drop a film with a DTS, DTS-HD Master Audio or Dolby TrueHD track. It is decoded here, by
     <a href="https://github.com/tropicalthink/leyla-audio-decode">leyla-audio-decode</a>, and nothing is uploaded.</p>
 </header>

@@ -7,7 +7,19 @@ import * as esbuild from 'esbuild'
 const here = new URL('.', import.meta.url).pathname
 const out = here + 'dist/'
 await mkdir(out, { recursive: true })
-await Promise.all(['index.html', 'style.css'].map((f) => copyFile(here + f, out + f)))
+await mkdir(out + 'brand', { recursive: true })
+await Promise.all(
+  [
+    'index.html',
+    'style.css',
+    'brand/SchibstedGrotesk-Variable-latin.woff2',
+    'brand/InstrumentSerif-Regular-latin.woff2',
+    'brand/InstrumentSerif-Italic-latin.woff2',
+    'brand/OFL.txt',
+    'brand/leyla-ar-marigold.svg',
+    'brand/leyla-ar-deep-madder.svg',
+  ].map((f) => copyFile(here + f, out + f)),
+)
 
 const options = {
   entryPoints: ['main.js', 'worker.js', 'worklet.js'].map((f) => here + f),
